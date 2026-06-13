@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA UZB Encyclopedia</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-slide-in {
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .glass-card {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .glass-nav {
+            background: rgba(8, 11, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .bg-cyber-dark {
+            background-color: #05070f;
+            background-image: 
+                radial-gradient(at 10% 10%, hsla(242, 60%, 12%, 0.5) 0px, transparent 40%),
+                radial-gradient(at 90% 10%, hsla(280, 50%, 10%, 0.4) 0px, transparent 40%),
+                radial-gradient(at 50% 80%, hsla(210, 40%, 8%, 0.6) 0px, transparent 50%);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 50%, #4338ca 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Scrollbar styles for the modal */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5); 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5); 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.8); 
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-cyber-dark text-slate-100 font-sans selection:bg-indigo-500/30 pb-16">
+
+    <!-- Navigatsiya barlari -->
+    <nav class="fixed top-0 w-full z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="car" class="text-white w-5 h-5"></i>
+                </div>
+                <span class="text-lg font-black tracking-wider uppercase">
+                    GTA <span class="text-indigo-400">UZB</span> ENCYCLOPEDIA
+                </span>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full text-indigo-300">
+                <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                <span>2026 Versiya</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Header -->
+    <header class="pt-28 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 md:p-12 relative overflow-hidden border border-white/5">
+            <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-indigo-500/10 via-purple-500/5 to-transparent blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 max-w-3xl">
+                <span class="text-xs font-bold text-indigo-400 uppercase tracking-widest bg-indigo-500/10 px-3 py-1.5 rounded-md border border-indigo-500/20">
+                    To'liq va Mukammal Ma'lumotnoma
+                </span>
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight mt-4 mb-4 leading-tight">
+                    GTA San Andreas: <br/>
+                    <span class="gradient-text">O'zbekiston Avtopark Pasporti</span>
+                </h1>
+                <p class="text-sm md:text-base text-slate-400 leading-relaxed">
+                    ID 400 dan 611 gacha bo'lgan barcha 212 ta transport vositasining o'yindagi texnik ko'rsatkichlari, tuning turlari, fayl nomlari hamda ularning zamonaviy va tarixiy O'zbekistondagi real hayotiy muqobillari bilan to'liq tahlili.
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Control Panel: Qidiruv va Filtr -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+        <div class="glass-card rounded-2xl p-4 flex flex-col md:flex-row gap-4 items-center border border-white/5">
+            <div class="relative flex-1 w-full">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-[18px] h-[18px]"></i>
+                <input 
+                    type="text"
+                    id="searchInput"
+                    placeholder="Qidiruv: ID, GTA nomi, model.dff yoki o'zbekcha moshina..."
+                    class="w-full bg-slate-950/60 border border-slate-800/80 rounded-xl py-3 pl-11 pr-4 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
+                />
+            </div>
+            <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 scrollbar-none">
+                <!-- Kategoriyalar JS orqali qo'shiladi -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Grid: Transportlar Ro'yxati -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="vehiclesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Moshinalar ro'yxati JS orqali qo'shiladi -->
+        </div>
+    </section>
+
+    <!-- Interactive Modal: To'liq Texnik Tahlil (Passport) -->
+    <div id="vehicleModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity">
+        <div class="glass-card w-full max-w-2xl rounded-3xl overflow-hidden border border-indigo-500/20 max-h-[90vh] flex flex-col shadow-2xl shadow-indigo-500/10">
+            <!-- Modal Header -->
+            <div class="p-6 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950/40 border-b border-slate-800 flex justify-between items-start">
+                <div>
+                    <div class="flex items-center gap-2 mb-1">
+                        <span id="modalId" class="px-2 py-0.5 bg-indigo-500/15 border border-indigo-500/30 rounded text-[10px] font-bold text-indigo-300 uppercase">
+                            ID: 400
+                        </span>
+                        <span id="modalCategory" class="text-[10px] text-slate-500 uppercase tracking-widest font-semibold">
+                            Off Road (Yo'ltanlamas)
+                        </span>
+                    </div>
+                    <h2 id="modalUzbName" class="text-2xl font-black text-white">BYD Song Plus</h2>
+                </div>
+                <button 
+                    onclick="closeModal()"
+                    class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 flex items-center justify-center border border-slate-800 text-slate-400 hover:text-white transition-colors"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-6 space-y-6 overflow-y-auto">
+                <!-- O'zbekcha Tavsifi -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5 mb-2">
+                        <i data-lucide="info" class="text-indigo-400 w-3.5 h-3.5"></i>
+                        O'zbekistondagi Real Ta'rifi
+                    </h4>
+                    <p id="modalUzbDesc" class="text-sm text-slate-300 leading-relaxed bg-slate-950/40 p-4 rounded-xl border border-white/5">
+                        Tavsif
+                    </p>
+                </div>
+
+                <!-- Texnik Pasport Jadvali -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5 mb-3">
+                        <i data-lucide="layers" class="text-indigo-400 w-3.5 h-3.5"></i>
+                        GTA San Andreas Texnik Pasporti
+                    </h4>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="flex items-center justify-between p-3 bg-slate-950/30 rounded-xl border border-white/5">
+                            <span class="text-xs text-slate-500">Vehicle Model ID:</span>
+                            <span id="modalDetailId" class="text-xs font-mono font-bold text-indigo-400">400</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-950/30 rounded-xl border border-white/5">
+                            <span class="text-xs text-slate-500">Vehicle Name:</span>
+                            <span id="modalDetailGtaName" class="text-xs font-mono font-bold text-white">Name</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-950/30 rounded-xl border border-white/5">
+                            <span class="text-xs text-slate-500">Category:</span>
+                            <span id="modalDetailCategory" class="text-xs font-semibold text-slate-300">Category</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-950/30 rounded-xl border border-white/5">
+                            <span class="text-xs text-slate-500">Modifications (Tuning):</span>
+                            <span class="text-xs font-semibold text-emerald-400 flex items-center gap-1">
+                                <i data-lucide="wrench" class="w-3 h-3"></i>
+                                <span id="modalDetailTuning">Transfender</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-slate-950/30 rounded-xl border border-white/5 sm:col-span-2">
+                            <span class="text-xs text-slate-500">Model name (fayllari):</span>
+                            <span class="text-xs font-mono text-slate-300 flex items-center gap-1.5">
+                                <span id="modalDetailDff" class="px-1.5 py-0.5 bg-slate-800 rounded">model.dff</span>
+                                <span id="modalDetailTxd" class="px-1.5 py-0.5 bg-slate-800 rounded">model.txd</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modding uchun qo'llanma -->
+                <div class="p-4 bg-amber-500/5 border border-amber-500/20 rounded-xl flex items-start gap-3">
+                    <i data-lucide="settings" class="text-amber-400 shrink-0 mt-0.5 w-[18px] h-[18px]"></i>
+                    <div>
+                        <h5 class="text-xs font-bold text-amber-300 uppercase">DFF va TXD Modding qo'llanma</h5>
+                        <p class="text-xs text-slate-400 mt-1 leading-relaxed">
+                            Ushbu moshinani almashtirish uchun siz tanlagan o'zbekcha model fayllarini <strong id="modalGuideDff" class="text-slate-300">model.dff</strong> va <strong id="modalGuideTxd" class="text-slate-300">model.txd</strong> deb qayta nomlang hamda GTA San Andreas o'yiniga (gta3.img) o'rnating.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 bg-slate-950/60 border-t border-slate-800 flex justify-end">
+                <button 
+                    onclick="closeModal()"
+                    class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all shadow-lg shadow-indigo-600/20"
+                >
+                    Tushunarli, yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Mantiqi -->
+    <script>
+        // --- Kategoriyalar ---
+        const CATEGORIES = [
+            { id: 'all', name: 'Barchasi' },
+            { id: 'sedan', name: 'Sedan / Xetchbek' },
+            { id: 'suv', name: "Yo'ltanlamas / SUV" },
+            { id: 'sport', name: 'Sportkarlar' },
+            { id: 'commercial', name: 'Tijorat / Yuk' },
+            { id: 'gov', name: 'Maxsus / Davlat' },
+            { id: 'moto', name: 'Moto / Velo' },
+            { id: 'air_water', name: 'Havo va Suv' }
+        ];
+
+        // --- Ma'lumotlar bazasi ---
+        const rawData = [
+            [400, "Landstalker", "landstal", "Off Road (Yo'ltanlamas)", "Transfender", "BYD Song Plus EV / DM-i", "O'zbekistonda eng ommabop shahar krossoveri. Ekologik va tejamkor gibrid drayv.", "suv"],
+            [401, "Bravura", "bravura", "Saloon (Sedan)", "Transfender", "Daewoo Nexia 1 (SOHC/DOHC)", "O'zbek avtosanoati afsonasi, ko'chalarimizning birinchi avlod xalq moshinasi.", "sedan"],
+            [402, "Buffalo", "buffalo", "Sport (Sportkar)", "Transfender", "Chevrolet Malibu 2 (Turbo)", "O'zbekistonning biznes va premium drayv ramzi bo'lgan dinamik sedan.", "sport"],
+            [403, "Linerunner", "linerun", "Heavy Vehicle (Og'ir Yuk)", "Yo'q (Tuning qilinmaydi)", "MAN TGS (UzAuto Commercial)", "Yurtimiz magistrallarida yuk tashiydigan asosiy og'ir yuk tortuvchi fura.", "commercial"],
+            [404, "Perennial", "peren", "Station Wagon (Universal)", "Transfender", "Daewoo Matiz (Konditsionerli)", "Shahar sharoitida o'ta ixcham, manevrchan va hamyonbop klassik xetchbek.", "sedan"],
+            [405, "Sentinel", "sentinel", "Executive (Biznes)", "Transfender", "BMW 5-Series (G30 M Sport)", "Toshkent ko'chalarida drayv va komfortni qadrlaydigan yoshlar tanlovi.", "sport"],
+            [406, "Dumper", "dumper", "Heavy Vehicle (Og'ir Yuk)", "Yo'q", "BelAZ / KamAZ Karyer Ag'daruvchisi", "Navoiy va Olmaliq konchilik kombinatlarida ishlaydigan ulkan yuk moshinasi.", "commercial"],
+            [407, "Firetruck", "firetruk", "Emergency (Favqulodda xizmat)", "Yo'q", "KamAZ O't o'chirish mashinasi", "FVV (Favqulodda Vaziyatlar Vazirligi)ning asosiy o't o'chirish tezkor transporti.", "gov"],
+            [408, "Trashmaster", "trash", "Industrial (Sanoat)", "Yo'q", "Isuzu Maxsustrans Axlat tashuvchi", "Shaharlarimiz tozaligini ta'minlovchi kommunal xo'jalikning asosiy ishchi kuchi.", "commercial"],
+            [409, "Stretch", "stretch", "Limousine (Limuzin)", "Transfender", "Mercedes-Maybach S-Class (VIP)", "Katta to'ylar, davlat mehmonlari va VIP tadbirlar uchun lyuks kortej moshinasi.", "sport"],
+            [410, "Manana", "manana", "Civilian (Oddiy)", "Transfender", "Daewoo Tico (Klassika)", "O'zbekiston ko'chalarida hamyonboplik bo'yicha tarix yaratgan mitti moshina.", "sedan"],
+            [411, "Infernus", "infernus", "Supercar (Superkar)", "Transfender", "BYD YangWang U9", "Eng so'nggi texnologiyaga ega, Toshkent markazida trend bo'lgan giper-elektromobil.", "sport"],
+            [412, "Voodoo", "voodoo", "Lowrider (Klassik)", "Loco Low Co.", "Chevrolet Impala / GAZ-13 Chayka", "Klassik retro uslubini sevuvchilar uchun noyob va dabdabali transport.", "sedan"],
+            [413, "Pony", "pony", "Industrial (Tijorat)", "Yo'q", "Chevrolet Damas (Yopiq yuk furgoni)", "Kichik biznes egalari va kurerlik xizmatlari uchun o'rnini bosib bo'lmas ko'makchi.", "commercial"],
+            [414, "Mule", "mule", "Industrial (Tijorat)", "Yo'q", "Isuzu Katta Budkali Yuk mashinasi", "Mamlakat bo'ylab do'konlarga oziq-ovqat va tovar yetkazuvchi asosiy yuk transporti.", "commercial"],
+            [415, "Cheetah", "cheetah", "Sport (Sportkar)", "Transfender", "BMW M5 CS (F90)", "O'ta yuqori quvvatga va tezlikka ega, haqiqiy poyga va drift ishqibozlari uchun daxshat.", "sport"],
+            [416, "Ambulance", "ambulan", "Emergency (Tez tibbiy yordam)", "Yo'q", "Ford Transit (Sariq tez yordam)", "Respublika shoshilinch tez tibbiy yordam markazining eng zamonaviy reanimobili.", "gov"],
+            [417, "Leviathan", "leviathn", "Helicopter (Vertolyot)", "Yo'q", "Mi-8 (FVV Tezkor Qutqaruv)", "Tabiiy ofatlar va qutqaruv ishlarida qo'llaniladigan ko'p maqsadli og'ir vertolyot.", "air_water"],
+            [418, "Moonbeam", "moonbeam", "Minivan (Mikroavtobus)", "Transfender", "Chevrolet Damas (Yo'lovchi tashuvchi)", "O'zbekistonning deyarli barcha viloyatlarida jamoat transporti vazifasini bajaruvchi 'xalq moshinasi'.", "commercial"],
+            [419, "Esperanto", "esperant", "Saloon (Sedan)", "Transfender", "Chevrolet Epica", "Yumshoq yurishi va keng saloni bilan tanilgan o'rta-premium sinf sedani.", "sedan"],
+            [420, "Taxi", "taxi", "Public Transport (Taksi)", "Transfender", "Chevrolet Cobalt (Sariq shahar taksisi)", "Shaharlarimiz ko'rkiga aylangan, har daqiqada xizmatga tayyor yo'lovchi taksisi.", "commercial"],
+            [421, "Washington", "washing", "Executive (Biznes)", "Transfender", "Kia K5 GT-Line", "Zamonaviy dizayni va premium qulayliklari bilan ajralib turuvchi koreys sedani.", "sedan"],
+            [422, "Bobcat", "bobcat", "Pick-up (Pikap)", "Transfender", "Chevrolet Colorado / Isuzu D-Max", "Qishloq xo'jaligi va fermerlar uchun mos keladigan mustahkam va yuk ko'taruvchi pikap.", "suv"],
+            [423, "Mr Whoopee", "mrwhoop", "Unique (Maxsus)", "Yo'q", "Muzqaymoq sotadigan maxsus Damas", "Bolalarning sevimli ko'chma shirinliklar do'koni vazifasini bajaruvchi moshina.", "commercial"],
+            [424, "BF Injection", "bfinject", "Off Road (Baggi)", "Yo'q", "Chorvoq Qum Baggisi (Buggy)", "Chorvoq suv ombori va cho'llarda ekstremal uchish uchun mo'ljallangan yengil yo'ltanlamas.", "suv"],
+            [425, "Hunter", "hunter", "Military Helicopter", "Yo'q", "Mi-24 'Timsah' (O'zbekiston HHQ)", "Havo hujumidan mudofaa kuchlarining daxshatli zarba beruvchi harbiy vertolyoti.", "air_water"],
+            [426, "Premier", "premier", "Saloon (Sedan)", "Transfender", "Toyota Camry 70 / 80", "Ishonchli, dabdabali va davlat tashkilotlarida biznes-klass xizmatida yuradigan moshina.", "sedan"],
+            [427, "Enforcer", "enforcer", "Emergency (SPO)", "Yo'q", "Isuzu Maxsus PPX Avtobusi (Specnaz)", "Ichki ishlar va Milliy Gvardiya maxsus kuchlarining tezkor guruhini tashish transporti.", "gov"],
+            [428, "Securicar", "securica", "Industrial (Inkassator)", "Yo'q", "Gazel Next (Zirhlangan Inkassator)", "Markaziy bank va tijorat banklarining naqd pullarini tashiydigan maxsus zirhli furgon.", "gov"],
+            [429, "Banshee", "banshee", "Sport (Sportkar)", "Transfender", "Chevrolet Corvette Stingray", "Ko'zni qamashtiruvchi dizayn va daxshatli ovozga ega ochiq sport avtomobili.", "sport"],
+            [430, "Predator", "predator", "Watercraft (Qayiq)", "Yo'q", "IIV Chegara va Suv xavfsizligi kateri", "Chorvoq yoki Amudaryoda suv chegaralarini va xavfsizlikni nazorat qiluvchi tezyurar kater.", "air_water"],
+            [431, "Bus", "bus", "Public Transport (Avtobus)", "Yo'q", "Yutong / King Long Elektr Avtobusi", "Toshkent shahridagi ekologik toza va konditsionerli yangi jamoat avtobusi.", "commercial"],
+            [432, "Rhino", "rhino", "Military Tank (Tank)", "Yo'q", "T-72 / T-90 S (O'zbekiston Armiyasi)", "Quruqlikdagi qo'shinlarning asosiy zarba beruvchi va himoya zirhli tanki.", "gov"],
+            [433, "Barracks", "barracks", "Military Truck (Yuk)", "Yo'q", "KamAZ-43114 (Harbiy Yuk transporti)", "Harbiy xizmatchilarni va strategik yuklarni tog'li va qiyin yo'llarda tashuvchi transport.", "gov"],
+            [434, "Hotknife", "hotknife", "Unique (Klassik Tuning)", "Yo'q", "Chevrolet Gentra (Tuning / Pnevma)", "Toshkent ko'chalarida past osma (stance) va qora disklar qo'yilgan yoshlar 'avtoriteti'.", "sport"],
+            [435, "Trailer 1", "artict1", "Trailer (Tirkama)", "Yo'q", "Katta Konteyner Tirkamasi", "Xalqaro yuk tashuvchi furallarga ulanadigan yopiq tirkama.", "commercial"],
+            [436, "Previon", "previon", "Saloon (Sedan)", "Transfender", "Chevrolet Nexia 2 (Donse)", "O'zbekiston bo'ylab o'ta ommabop, uzoq yo'llarga chidamli ishchi moshina.", "sedan"],
+            [437, "Coach", "coach", "Public Transport (Avtobus)", "Yo'q", "Yutong (Shaharlararo Katta Avtobus)", "Viloyatlararo qatnaydigan, barcha qulayliklarga ega bo'lgan sayohatchilar avtobusi.", "commercial"],
+            [438, "Cabbie", "cabbie", "Public Transport (Taksi)", "Transfender", "Daewoo Matiz (Eski yo'nalishli taksi)", "Viloyat markazlarida 1000 so'mdan odam tashiydigan qadrdon Matiz taksisi.", "commercial"],
+            [439, "Stallion", "stallion", "Convertible (Kabriolet)", "Transfender", "Ford Mustang GT", "Muskullar va ovoz daxshati, kabriolet ishqibozlari uchun sportkar.", "sport"],
+            [440, "Rumpo", "rumpo", "Minivan (Yo'nalishli taksi)", "Yo'q", "Gazel City (Yo'nalishli marshrutka)", "Shahar chetlari va qishloqlararo qatnaydigan klassik yo'lovchi marshrutkasi.", "commercial"],
+            [441, "RC Bandit", "rcbandit", "Remote Control (O'yinchoq)", "Yo'q", "O'yinchoq poyga moshinchasi", "Masofadan boshqariladigan kichik poyga transporti.", "sport"],
+            [442, "Romero", "romero", "Hearse (Maxsus)", "Transfender", "Mercedes-Benz E-Class Universal (Mahsus)", "Dafn marosimlari uchun mo'ljallangan maxsus motam transport vositasi.", "commercial"],
+            [443, "Packer", "packer", "Heavy Vehicle (Yuk)", "Yo'q", "Katta Avtovoz (Moshina tashiydigan)", "Asaka zavodidan chiqqan yangi Chevrolet moshinalarini dilerlikka tashiydigan fura.", "commercial"],
+            [444, "Monster", "monster", "Off Road (Monster Truck)", "Yo'q", "UAZ Hunter Monster (Katta G'ildirakli)", "Tog'li hududlarda sayohatchilar uchun ekstremal yurishga moslangan mahluq moshina.", "suv"],
+            [445, "Admiral", "admiral", "Saloon (Sedan)", "Transfender", "Mercedes-Benz E-Class (W124)", "Odamlar orasida 'Chor ko'z' yoki 'Eski Mers' deb ataladigan ishonchli nemis klassikasi.", "sedan"],
+            [446, "Squalo", "squalo", "Watercraft (Qayiq)", "Yo'q", "Chorvoq tezyurar sport kateri", "Yoz pallasida suvda uchishni sevuvchilar uchun mo'ljallangan yaxta-kater.", "air_water"],
+            [447, "Seasparrow", "seaspar", "Helicopter (Gidro-Vertolyot)", "Yo'q", "Kichik gidro-vertolyot", "Suv yuzasiga ham qo'na oladigan xususiy kichik uchish apparati.", "air_water"],
+            [448, "Pizzaboy", "pizzaboy", "Motorcycle (Skuter)", "Yo'q", "Yandex Eats / Uzum Tezkor Elektr Skuteri", "Issiq ovqat va buyurtmalarni uyingizgacha tezkor yetkazuvchi drayverlar transporti.", "moto"],
+            [449, "Tram", "tram", "Rail (Tramvay)", "Yo'q", "Toshkentning Qadrdon Tatra Tramvayi", "Toshkent shahri tarixidan o'rin olgan, silliq harakatlanuvchi temir-yo'l transporti.", "commercial"],
+            [450, "Trailer 2", "artict2", "Trailer (Tirkama)", "Yo'q", "Ochiq bortli fura tirkamasi", "G'isht, beton va turli qurilish materiallarini tashish uchun ochiq tirkama.", "commercial"],
+            [451, "Turismo", "turismo", "Supercar (Superkar)", "Transfender", "Ferrari SF90 Stradale", "Toshkentning eng boy tadbirkorlari kolleksiyasidagi daxshatli italyan superkari.", "sport"],
+            [452, "Speeder", "speeder", "Watercraft (Qayiq)", "Yo'q", "Sayyohlik tezyurar kateri", "Sayyohlar va dam oluvchilarni daryo va ko'llarda aylantiradigan qayiq.", "air_water"],
+            [453, "Reefer", "reefer", "Watercraft (Kema)", "Yo'q", "Orol dengizining ramziy baliqchi kemasi", "Mo'ynoqdagi kemalar qabristonidagi afsonaviy baliqchilik kemasi prototipi.", "air_water"],
+            [454, "Tropic", "tropic", "Watercraft (Yaxta)", "Yo'q", "Lyuks VIP Yaxta", "Daryo bo'ylarida hashamatli dam olish uchun xizmat qiladigan VIP yaxta.", "air_water"],
+            [455, "Flatbed", "flatbed", "Heavy Vehicle (Yuk)", "Yo'q", "KamAZ Bortli Yuk mashinasi", "Sanoat buyumlari va qutilarini tashishga mo'ljallangan ochiq bortli yuk transporti.", "commercial"],
+            [456, "Yankee", "yankee", "Heavy Vehicle (Yuk)", "Yo'q", "Isuzu NQR (Katta Budka)", "Yuk ko'tarish quvvati yuqori va O'zbekiston logistikasida eng ko'p ishlatiladigan yuk avtomobili.", "commercial"],
+            [457, "Caddy", "caddy", "Golf Cart (Kichik)", "Yo'q", "Amirsoy Resort Golf aravachasi", "Tog'li kurort hududlarida mehmonlarni tashish uchun mo'ljallangan elektr transport.", "suv"],
+            [458, "Solair", "solair", "Station Wagon (Universal)", "Transfender", "Lada Vesta SW Cross / Chevrolet Orlando", "Keng yukxona va oilaviy sayohatlar uchun ideal baland klirensli universal.", "sedan"],
+            [459, "Top Fun", "topfun", "Minivan (Tijorat)", "Yo'q", "Ford Transit (Yetkazib berish xizmati)", "Tezkor yetkazib berish, internet provayderlar va servis xizmatlari furgoni.", "commercial"],
+            [460, "Skimmer", "skimmer", "Airplane (Gidro-samolyot)", "Yo'q", "Suvga qo'nuvchi yengil samolyot", "Kichik ko'llar va daryolardan uchib-qo'na oladigan xususiy sayyohlik samolyoti.", "air_water"],
+            [461, "PCJ-600", "pcj600", "Motorcycle (Sport bayk)", "Yo'q", "Honda CBR 600RR", "Ko'chalarni titratadigan tezyurar sport mototsikli.", "moto"],
+            [462, "Faggio", "faggio", "Motorcycle (Skuter)", "Yo'q", "Zamonaviy Elektr Samokat / Skuter", "Toshkent yo'llarida tirbandlikdan qochuvchilarning eng sevimli elektr skuter modeli.", "moto"],
+            [463, "Freeway", "freeway", "Motorcycle (Chopper)", "Yo'q", "Harley-Davidson Fat Boy / Ural Custom", "Klassik charm kiyingan baykerlar haydaydigan daxshatli og'ir mototsikl.", "moto"],
+            [464, "RC Baron", "rcbaron", "Remote Control (O'yinchoq)", "Yo'q", "RC O'yinchoq Samolyot", "Masofadan boshqariladigan havo o'yinchoq transporti.", "air_water"],
+            [465, "RC Raider", "rcraider", "Remote Control (O'yinchoq)", "Yo'q", "RC O'yinchoq Vertolyot", "Masofadan boshqariladigan kichik vertolyot.", "air_water"],
+            [466, "Glendale", "glendale", "Saloon (Klassik)", "Transfender", "GAZ-24 Volga (Klassika)", "To'ylarda va retro ko'rgazmalarda qatnashadigan, o'z davrining dabdabali moshinasi.", "sedan"],
+            [467, "Oceanic", "oceanic", "Saloon (Klassik)", "Transfender", "GAZ-21 Volga (Retro)", "Kiyikcha emblemasiga ega, kolleksionerlar eng ko'p qidiradigan asil retro avtomobil.", "sedan"],
+            [468, "Sanchez", "sanchez", "Motorcycle (Offroad)", "Yo'q", "Yamaha WR250 (Kross)", "Tog'li dovonlar, loy va qum yo'llarda to'siqsiz harakatlanadigan mototsikl.", "moto"],
+            [469, "Sparrow", "sparrow", "Helicopter (Vertolyot)", "Yo'q", "Kichik xususiy vertolyot", "Biznesmenlar va viloyatlarga tezkor boruvchilar uchun ixcham vertolyot.", "air_water"],
+            [470, "Patriot", "patriot", "Off Road (Premium Jip)", "Yo'q", "BYD YangWang U8 (Daxshat)", "Suvda ham suza oladigan, tank kabi o'z joyida aylana oladigan 1200 ot kuchiga ega yo'ltanlamas.", "suv"],
+            [471, "Quad", "quad", "Motorcycle (Kvadrotsikl)", "Yo'q", "Yamaha Raptor / CFMoto Kvadrotsikl", "Chorvoq tog' etaklarida ekstremal dam olish va ijara uchun mo'ljallangan kvadrotsikl.", "moto"],
+            [472, "Coastguard", "coastg", "Watercraft (Qayiq)", "Yo'q", "DXX Chegara Qo'shinlari Tezyurar kateri", "Davlat chegarasidagi suv hududlarini qo'riqlaydigan harbiylashtirilgan kater.", "air_water"],
+            [473, "Dinghy", "dinghy", "Watercraft (Qayiq)", "Yo'q", "Puflanadigan Baliqchi rezina qayig'i", "Oson yig'iladigan, baliqchilar va daryoda sayr qiluvchilar uchun rezina qayiq.", "air_water"],
+            [474, "Hermes", "hermes", "Lowrider (Klassik)", "Loco Low Co.", "GAZ-M20 Pobeda (Tuning)", "O'zbekistonda kam sonli saqlanib qolgan, mukammal darajada tiklangan tarixiy moshina.", "sedan"],
+            [475, "Sabre", "sabre", "Sport (Sportkar)", "Transfender", "Chevrolet Monza GT-Line", "Zamonaviy, agressiv dizaynli va juda tez tezlanuvchan yangi avlod oilaviy-sport moshinasi.", "sport"],
+            [476, "Rustler", "rustler", "Airplane (Harbiy mashq)", "Yo'q", "L-39 Albatros (O'zbekiston Oliy Harbiy Aviatsiya)", "Harbiy uchuvchilarni tayyorlashda ishlatiladigan reaktiv o'quv-mashq samolyoti.", "air_water"],
+            [477, "ZR-350", "zr350", "Sport (Sportkar)", "Transfender", "Porsche 911 Carrera S", "Toshkentning tungi ko'chalarida tezlik va mukammal boshqaruv timsoliga aylangan nemis sportkari.", "sport"],
+            [478, "Walton", "walton", "Pick-up (Eski)", "Transfender", "UAZ Bortli yuk moshinasi (Tabletka)", "Qishloqlarda o't, yog'och va qishloq xo'jaligi mahsulotlarini tashishga mo'ljallangan moshina.", "commercial"],
+            [479, "Regina", "regina", "Station Wagon (Universal)", "Transfender", "Lada Kalina Universal / Largus", "Katta hajmdagi oilaviy yuklarni va tijorat mollarini tashish uchun qulay moshina.", "sedan"],
+            [480, "Comet", "comet", "Sport (Sportkar)", "Transfender", "Porsche Taycan GTS (Elektr)", "Haqiqiy elektr energiyasi daxshati, o'ta tezlanuvchan va jimjit lyuks sportkar.", "sport"],
+            [481, "BMX", "bmx", "Bicycle (Velosiped)", "Yo'q", "Yoshlarning Kaskadyorlik BMX Velosipedi", "Toshkent City va xiyobonlarda yoshlar tryuklar bajaradigan maxsus velosiped.", "moto"],
+            [482, "Burrito", "burrito", "Minivan (Tijorat)", "Yo'q", "Chevrolet Labo (Yopiq termo-budka)", "Uzum Market, kurerlik va oziq-ovqat yetkazuvchi asosiy shahar yuk transporti.", "commercial"],
+            [483, "Camper", "camper", "Minivan (Sayohat)", "Yo'q", "UAZ 'Buxanka' (Sayohat uslubida)", "Tog'li va chekka hududlarga sayohat qilish uchun jihozlangan yo'ltanlamas furgon.", "commercial"],
+            [484, "Marquis", "marquis", "Watercraft (Kema)", "Yo'q", "O'zbekiston boylarining xususiy yaxtasi", "Chorvoqdagi eng qimmat va dabdabali yelkanli-motorli hashamatli yaxta.", "air_water"],
+            [485, "Baggage", "baggage", "Industrial (Aeroport)", "Yo'q", "Islom Karimov Aeroporti Bagaj aravachasi", "Aeroportda yo'lovchilarning yuklarini samolyotga tashiydigan maxsus kichik traktor.", "commercial"],
+            [486, "Dozer", "dozer", "Industrial (Qurilish)", "Yo'q", "XCMG Buldozer / Traktor", "Yangi O'zbekiston qurilishlarida yer tekislaydigan va yo'l quradigan og'ir texnika.", "commercial"],
+            [487, "Maverick", "maverick", "Helicopter (Vertolyot)", "Yo'q", "Toshkent City Business Helicopters", "Tadbirkorlar va VIP shaxslarni shahar uzra tezkor tashiydigan zamonaviy vertolyot.", "air_water"],
+            [488, "VCN Maverick", "vcnmav", "Helicopter (Media)", "Yo'q", "MTRK / Zo'r TV Maxsus ko'rsatuv vertolyoti", "Katta bayramlar, futbol va yangiliklarni havodan to'g'ridan-to'g'ri translyatsiya qiluvchi vertolyot.", "air_water"],
+            [489, "Rancher", "rancher", "Off Road (Yo'ltanlamas)", "Transfender", "Chery Tiggo 7 Pro Max", "Oila uchun eng qulay, zamonaviy texnologiyalarga boy Xitoy krossoveri.", "suv"],
+            [490, "FBI Rancher", "fbiranch", "Emergency (Maxsus)", "Yo'q", "Chevrolet Tahoe (IIV Maxsus Tezkor Guruh)", "Xavfsizlik organlarining yuqori martabali shaxslarini kuzatib boruvchi qora zirhli yo'ltanlamas.", "gov"],
+            [491, "Virgo", "virgo", "Saloon (Kupe)", "Transfender", "Kia Cerato (Kupe varianti)", "Chiroyli ko'rinishga va o'rta quvvatli motorga ega dinamik shahar kupesi.", "sedan"],
+            [492, "Greenwood", "greenwoo", "Saloon (Sedan)", "Transfender", "Chevrolet Cobalt (Oila moshinasi)", "O'zbekistonning eng ishonchli va eng ko'p sotilgan oilaviy 'ishchi' sedani.", "sedan"],
+            [493, "Jetmax", "jetmax", "Watercraft (Qayiq)", "Yo'q", "Yamaha tezyurar sport yaxtasi", "O'ta yuqori tezlikka chiquvchi, suv sporti ixlosmandlari uchun daxshatli kater.", "air_water"],
+            [494, "Hotring Racer", "hotring", "Sport (Sportkar)", "Yo'q", "BMW M5 Competition (Poyga dizaynida)", "Trek poygalari va professional poygachilar uchun mo'ljallangan maxsus moshina.", "sport"],
+            [495, "Sandking", "sandking", "Off Road (Yo'ltanlamas)", "Yo'q", "Toyota Land Cruiser 300 (Yo'ltanlamas)", "Qum va tog' to'siqlarini mensimaydigan, o'ta ishonchli lyuks yapon yo'ltanlamasi.", "suv"],
+            [496, "Blista Compact", "blistac", "Saloon (Sedan)", "Transfender", "Chevrolet Nexia 3 (Ravon R3)", "Ixcham, tezkor va shahar ichida taksi hamda shaxsiy foydalanish uchun eng qulay moshina.", "sedan"],
+            [497, "Police Maverick", "polmav", "Emergency (Politsiya)", "Yo'q", "IIV YHXB Maxsus Patrul Vertolyoti", "Toshkent shahridagi yo'l harakati va jamoat xavfsizligini havodan nazorat qiluvchi vertolyot.", "gov"],
+            [498, "Boxville", "boxville", "Industrial (Tijorat)", "Yo'q", "UzPost (O'zbekiston Pochtasi yuk moshinasi)", "Respublika bo'ylab pochta va jo'natmalarni yetkazib beradigan maxsus yopiq yuk moshinasi.", "commercial"],
+            [499, "Benson", "benson", "Heavy Vehicle (Yuk)", "Yo'q", "Kia Bongo / Hyundai Porter", "Qurilish va mebel do'konlarining shahar ichidagi asosiy yuk tashuvchi moshinasi.", "commercial"],
+            [500, "Mesa", "mesa", "Off Road (Yo'ltanlamas)", "Transfender", "Lada Niva Legend (O'rmonchi)", "Tog'li hududlar, loy va ovchilar uchun o'rnini bosib bo'lmas eng arzon yo'ltanlamas.", "suv"],
+            [501, "RC Goblin", "rcgoblin", "Remote Control (O'yinchoq)", "Yo'q", "RC Kichik O'yinchoq Vertolyot", "Masofadan turib boshqariladigan bolalar o'yinchog'i.", "air_water"],
+            [502, "Hotring A", "hotrestringa", "Sport (Poyga)", "Yo'q", "Chevrolet Camaro ZL1 (NASCAR)", "Aylanma poyga musobaqalari uchun tayyorlangan maxsus poyga avtomobili.", "sport"],
+            [503, "Hotring B", "hotringb", "Sport (Poyga)", "Yo'q", "Ford Mustang Shelby GT500", "Daxshatli ot kuchiga ega va trekda rekordlar o'rnatuvchi maxsus poyga mashinasi.", "sport"],
+            [504, "Bloodring Banger", "bloodra", "Unique (Derbi)", "Yo'q", "Urishib poyga o'ynaladigan maxsus moshina", "Faqat derbi poygasi va to'siqlarni yorib o'tish uchun mustahkamlangan transport.", "sport"],
+            [505, "Rancher Lure", "rnchlure", "Off Road (Krossover)", "Transfender", "Jetour X70 Plus", "Keng oilaviy krossover, safarlar va sayohatlar uchun o'ta qulay yumshoq moshina.", "suv"],
+            [506, "Super GT", "supergt", "Sport (Sportkar)", "Transfender", "Audi RS7 Sportback", "Nafis dizayn va qudratli motor uyg'unligi, Toshkentning eng ko'zga ko'ringan sport sedani.", "sport"],
+            [507, "Elegant", "elegant", "Saloon (Sedan)", "Transfender", "Chevrolet Captiva 4 (Chevrolet Equinox)", "Premium oilaviy krossover, ko'chalarda o'ziga xos obro'ga ega yo'ltanlamas.", "suv"],
+            [508, "Journey", "journey", "Minivan (Avtouy)", "Yo'q", "Sayohat va Turizm uchun ko'chma avtouy", "Ichida yotoqxona va oshxonasi bor, tog'larda dam olish uchun mo'ljallangan kemper.", "commercial"],
+            [509, "Bike", "bike", "Bicycle (Velosiped)", "Yo'q", "Qadrdon 'Ural' / 'Desna' Velosipedi", "Qishloqlarda va mahallalarda bobolarimiz va bolalar minadigan klassik velosiped.", "moto"],
+            [510, "Mountain Bike", "mtbike", "Bicycle (Sport velo)", "Yo'q", "Zamonaviy Sport va Tog' Velosipedi", "Tog'li dovonlarda va sport maqsadida ishlatiladigan ko'p tezlikli zamonaviy velosiped.", "moto"],
+            [511, "Beagle", "beagle", "Airplane (Sayohat samolyoti)", "Yo'q", "Cessna 172 (Kichik xususiy samolyot)", "Siyohlar va uchuvchilik maktabi o'quvchilari uchun eng mashhur kichik samolyot.", "air_water"],
+            [512, "Cropduster", "cropdust", "Airplane (Qishloq xo'jaligi)", "Yo'q", "An-2 'Kukuruznik' (Dehqonchilik)", "Paxta va g'alla maydonlariga dori sepish uchun ishlatiladigan tarixiy sovet samolyoti.", "air_water"],
+            [513, "Stuntplane", "stunt", "Airplane (Sport samolyoti)", "Yo'q", "Akrobatik va sport poyga samolyoti", "Havoda turli tryuklar va poygalar ko'rsatadigan o'ta tez va chaqqon samolyot.", "air_water"],
+            [514, "Tanker", "tanker", "Heavy Vehicle (Yoqilg'i tashiydigan)", "Yo'q", "Shacman UNG (O'zbekneftgaz benzovoz)", "Yoqilg'i quyish shoxobchalariga benzin va metan gaz tashiydigan ulkan fura-sisterna.", "commercial"],
+            [515, "Roadtrain", "roadtrain", "Heavy Vehicle (Katta Fura)", "Yo'q", "Volvo FH16 (Xalqaro yuk tashuvchi fura)", "Chet eldan import va eksport yuklarini tashiydigan eng mashhur xalqaro fura.", "commercial"],
+            [516, "Nebula", "nebula", "Saloon (Sedan)", "Transfender", "Chevrolet Lacetti (1.8 pozitsiya)", "Yurtimiz ko'chalarida yillar davomida eng mustahkam moshina bo'lib tanilgan sedan.", "sedan"],
+            [517, "Majestic", "majestic", "Saloon (Sedan)", "Transfender", "Hyundai Elantra", "Yumshoq, tejamkor va juda zamonaviy shahar sedani, yosh oilalar tanlovi.", "sedan"],
+            [518, "Buccaneer", "buccaneer", "Executive (Premium)", "Transfender", "BYD Han (Hashamatli elektromobil)", "Dizayni daxshatli va tezligi o'ta yuqori bo'lgan premium xitoy elektromobili.", "sport"],
+            [519, "Shamal", "shamal", "Airplane (Biznes Jet)", "Yo'q", "Uzbekistan Airways VIP Private Jet", "Hukumat va eng yirik tadbirkorlar uchun mo'ljallangan hashamatli biznes samolyoti.", "air_water"],
+            [520, "Hydra", "hydra", "Military Jet (Harbiy Samolyot)", "Yo'q", "Su-27 / MiG-29 (O'zbekiston Harbiy Havo Kuchlari)", "Vatanimiz sarhadlarini havodan himoya qiluvchi tovushdan tez uchar reaktiv qiruvchi.", "gov"],
+            [521, "FCR-900", "fcr900", "Motorcycle (Sport)", "Yo'q", "Ducati Panigale V4", "O'ta qimmat va tezligi soatiga 300 kmdan oshadigan Italiya sport mototsikli.", "moto"],
+            [522, "NRG-500", "nrg500", "Motorcycle (Eng tezkor)", "Yo'q", "Kawasaki Ninja H2R", "Dunyodagi eng tezkor va eng ovozi baland sport mototsikllaridan biri.", "moto"],
+            [523, "HPV1000", "copbike", "Emergency (YHXB Moto)", "Yo'q", "BMW R1250RT (YHXB Yo'l Patrul Mototsikli)", "Toshkent ko'chalarida kortejlarni kuzatib boruvchi va qoidabuzarlarni quvuvchi YHXB mototsikli.", "gov"],
+            [524, "Cement Truck", "cement", "Industrial (Beton qorgich)", "Yo'q", "Howo / Shacman Mikser (Beton qorgich)", "Yangi binolar qurilish maydonlariga tayyor sement aralashmasini yetkazuvchi yuk moshinasi.", "commercial"],
+            [525, "Tow Truck", "towtruck", "Industrial (Evakuator)", "Yo'q", "Isuzu Evakuator (Toshkent Yo'llari)", "Yo'l chetida noto'g'ri to'xtagan yoki buzilib qolgan moshinalarni jarima maydoniga tashiydigan transport.", "commercial"],
+            [526, "Fortune", "fortune", "Saloon (Sedan)", "Transfender", "Chevrolet Onix (Premier)", "Turbo motorli, eng so'nggi texnologiyalarga ega zamonaviy ommabop sedan.", "sedan"],
+            [527, "Cadrona", "cadrona", "Saloon (Sedan)", "Transfender", "Kia Seltos / Sonet", "Ixcham, baland va shahar yo'llari uchun o'ta qulay zamonaviy koreys krossoveri.", "suv"],
+            [528, "FBI Truck", "fbitruck", "Emergency (Zirhli)", "Yo'q", "IIV 'Tigr' Maxsus Zirhli Avtomobili", "Xavfli jinoyatchilarni qo'lga olish va aksilterror operatsiyalari uchun maxsus zirhli texnika.", "gov"],
+            [529, "Willard", "willard", "Saloon (Sedan)", "Transfender", "BYD Chazor (Plugin Hybrid)", "O'zbekistonda taksi va oilaviy moshina sifatida eng ko'p sotilayotgan gibrid sedan.", "sedan"],
+            [530, "Kart", "kart", "Unique (Kichik sport)", "Yo'q", "Professional Poyga Kartingi", "Yosh bolalar va kattalar uchun yopiq poyga maydonlaridagi tezyurar sport aravachasi.", "sport"],
+            [531, "Tractor", "tractor", "Industrial (Traktor)", "Yo'q", "TTZ-80 / Belarus MTZ Traktori", "O'zbekiston paxta va g'alla dalalarida mehnat qiladigan o'rnini bosib bo'lmas traktor.", "commercial"],
+            [532, "Combine", "combine", "Industrial (Kombayn)", "Yo'q", "Claas / Case G'alla o'rish kombayni", "G'alla va bug'doy hosilini yig'ib oladigan ulkan qishloq xo'jaligi texnikasi.", "commercial"],
+            [533, "Feltzer", "feltzer", "Convertible (Kabriolet)", "Transfender", "Mercedes-Benz E-Class Cabriolet", "Chiroyli hayotni sevuvchilar uchun mo'ljallangan, ochiq lyuks nemis moshinasi.", "sport"],
+            [534, "Remington", "remingtn", "Lowrider (Klassika)", "Loco Low Co.", "Tuning qilingan GAZ-24 Volga (Pnevma)", "Klassik sovet moshinasiga zamonaviy pnevmatik osma o'rnatilgan ajoyib tuning loyihasi.", "sport"],
+            [535, "Slamvan", "slamvan", "Lowrider (Pikap)", "Loco Low Co.", "Chevrolet Silverado Custom (Tuning)", "Katta g'ildirakli va kuchli ovoz tizimi o'rnatilgan ko'rgazmabop pikap.", "suv"],
+            [536, "Blade", "blade", "Lowrider (Sedan)", "Loco Low Co.", "Lada Priora (Pnevma / Shovqinli)", "Ko'chalarni bezab yuradigan, yerga tekshirilgan past profilli ommabop moshina.", "sport"],
+            [537, "Freight", "freight", "Rail (Yuk poyezdi)", "Yo'q", "O'zbekiston Temir Yo'llari Yuk Lokomotivi", "Mamlakat bo'ylab og'ir sanoat yuklari, ko'mir va neft tashiydigan ulkan poyezd.", "commercial"],
+            [538, "Streak", "streak", "Rail (Tezyurar poyezd)", "Yo'q", "Afrosiyob (Talgo 250 tezyurar poyezdi)", "Toshkent-Samarqand-Buxoro yo'nalishi bo'yicha qatnaydigan tezyurar zamonaviy poyezd.", "commercial"],
+            [539, "Vortex", "vortex", "Amphibious (Havo yostiqli)", "Yo'q", "FVV Havo Yostiqli Amfibiya Qayig'i", "Qor, muz, botqoqlik va suvda birdek tezyurar qutqaruv vositasi.", "gov"],
+            [540, "Vincent", "vincent", "Saloon (Sedan)", "Transfender", "Chevrolet Spark (Tuning)", "Yoshlar orasida juda ommalashgan, shahar ichida o'ta chaqqon va tejamkor xetchbek.", "sedan"],
+            [541, "Bullet", "bullet", "Sport (Gelik)", "Transfender", "Mercedes-Benz G-Class (Gelandewagen G63)", "O'zbekistonda boylik va obro' timsoli bo'lgan daxshatli nemis yo'ltanlamasi.", "suv"],
+            [542, "Clover", "clover", "Saloon (Eski)", "Transfender", "VAZ-2107 Jiguli (07)", "Yoshlar drift qilish uchun eng ko'p sotib oladigan qadrdon sovet klassikasi.", "sedan"],
+            [543, "Sadler", "sadler", "Pick-up (Eski)", "Transfender", "Chevrolet Labo (Bortli ochiq yuk)", "Bozorlarda yuk tashuvchilarning eng yaqin ko'makchisi bo'lgan mitti yuk moshinasi.", "commercial"],
+            [544, "Firetruck LA", "firela", "Emergency (O't o'chirish)", "Yo'q", "MAN FVV Maxsus o't o'chirish texnikasi", "Yangi va zamonaviy, baland qavatli uylarda o't o'chirishga moslangan zamonaviy texnika.", "gov"],
+            [545, "Hustler", "hustler", "Unique (Retro)", "Transfender", "GAZ-M1 / Retro moshina", "Ikkinchi jahon urushi davriga oid, muzey va kolleksiyalardagi qadimiy retro moshina.", "sedan"],
+            [546, "Intruder", "intruder", "Saloon (Sedan)", "Transfender", "Hyundai Sonata (Biznes)", "Komfortli boshqaruv va zamonaviy dizayni bilan ajralib turadigan o'rta biznes klass vakili.", "sedan"],
+            [547, "Primo", "primo", "Saloon (Sedan)", "Transfender", "Chevrolet Gentra (Lacetti 3-pozitsiya)", "O'zbekiston avtomobil bozorida eng likvidli va narxi tushmaydigan afsonaviy sedan.", "sedan"],
+            [548, "Cargobob", "cargobob", "Military Helicopter (Yuk)", "Yo'q", "Mi-26 (O'zbekiston Qurolli Kuchlari Katta Vertolyoti)", "Dunyodagi eng katta va eng og'ir yuklarni ko'tara oladigan transport vertolyoti.", "gov"],
+            [549, "Tampa", "tampa", "Saloon (Eski)", "Transfender", "VAZ-2106 (06 Jiguli)", "Yurtimiz qishloqlarida hali ham eng ko'p xizmat qilayotgan sovet sedanlaridan biri.", "sedan"],
+            [550, "Sunrise", "sunrise", "Saloon (Sedan)", "Transfender", "Chevrolet Tracker 2 (Redline)", "Yosh va zamonaviy insonlar uchun juda qulay va tejamkor ixcham krossover.", "suv"],
+            [551, "Merit", "merit", "Saloon (Sedan)", "Transfender", "Kia K8 (Premium Sedan)", "Tadbirkorlar va rahbarlar uchun dabdabali, keng va o'ta aqlli zamonaviy sedan.", "sport"],
+            [552, "Utility Van", "utility", "Industrial (Kommunal)", "Yo'q", "Isuzu Avtovishka (Toshkent Shahar Chiroqlari)", "Ko'chalardagi chiroqlarni va daraxtlarni butash uchun xizmat qiladigan maxsus kran-moshina.", "commercial"],
+            [553, "Nevada", "nevada", "Airplane (Yuk tashuvchi)", "Yo'q", "Il-76 (O'zbekiston Harbiy Yuk Samolyoti)", "Armiya yuklarini va og'ir texnikalarini uzoq masofalarga tashiydigan ulkan transport samolyoti.", "gov"],
+            [554, "Yosemite", "yosemite", "Off Road (Pikap)", "Transfender", "Chery Tiggo 8 Pro Max", "Xitoyning premium 7 o'rinli oilaviy krossoveri. Komfort va aqlli drayv.", "suv"],
+            [555, "Windsor", "windsor", "Convertible (Lyuks)", "Transfender", "Rolls-Royce Ghost / Dawn", "Toshkentda sanoqli tadbirkorlarda bor bo'lgan dunyodagi eng qimmat va lyuks moshina.", "sport"],
+            [556, "Monster A", "monstera", "Off Road (Monster)", "Yo'q", "UAZ Hunter BigFoot", "Tog' va daryo to'siqlaridan sakrab o'tish uchun maxsus tayyorlangan katta g'ildirakli UAZ.", "suv"],
+            [557, "Monster B", "monsterb", "Off Road (Monster)", "Yo'q", "Lada Niva BigFoot", "Lada Niva bazasida yasalgan, ekstremal shoular va loy poygalari moshinasi.", "suv"],
+            [558, "Uranus", "uranus", "Sport (Sportkar)", "Wheel Arch Angels", "Lada Vesta Sport (Tuning)", "Sport osmalari va tezkor boshqaruvga ega bo'lgan ommabop shahar sport moshinasi.", "sport"],
+            [559, "Jester", "jester", "Sport (Sportkar)", "Wheel Arch Angels", "Toyota Supra (A90)", "Yoshlar orasida afsonaviy poyga va drift moshinalaridan biri.", "sport"],
+            [560, "Sultan", "sultan", "Sport (Sedan)", "Wheel Arch Angels", "BYD Seal (Haqiqiy Sport Elektrokari)", "O'ta tez tezlanuvchi va daxshatli boshqaruvga ega zamonaviy elektromobil.", "sport"],
+            [561, "Stratum", "stratum", "Station Wagon (Universal)", "Wheel Arch Angels", "Kia Sonet (Krossover)", "Ixcham oilaviy shahar krossoveri, tejamkor va zamonaviy o'zbek yoshlari moshinasi.", "suv"],
+            [562, "Elegy", "elegy", "Sport (Sportkar)", "Wheel Arch Angels", "BMW M3 (G80) / Nissan Skyline", "Drift ustalari va haqiqiy adrenalin ishqibozlari uchun daxshatli moshina.", "sport"],
+            [563, "Raindance", "raindamp", "Helicopter (Qutqaruv)", "Yo'q", "Mi-26 (FVV Yong'in o'chirish vertolyoti)", "Havodan yirik yong'inlarga suv sepib o'chirishga mo'ljallangan yirik maxsus vertolyot.", "gov"],
+            [564, "RC Tiger", "rctiger", "Remote Control (Tank)", "Yo'q", "Masofadan boshqariladigan o'yinchoq tank", "Bolalar uchun o'yinchoq harbiy zirhli texnika.", "gov"],
+            [565, "Flash", "flash", "Sport (Xetchbek)", "Wheel Arch Angels", "Hyundai i30 N / Honda Civic", "Tezkor va manevrchan kichik shahar sport xetchbeki.", "sport"],
+            [566, "Tahoma", "tahoma", "Lowrider (Sedan)", "Loco Low Co.", "GAZ-31105 Volga (Biznes)", "Eski biznes-klass, yumshoq yurishi bilan tanilgan sovet Volgasi.", "sedan"],
+            [567, "Savanna", "savanna", "Lowrider (Kabriolet)", "Loco Low Co.", "Klassik Ochiq Retro Moshina (Tuning)", "Tom qismi ochiladigan va silliq pnevmatik osma bilan jihozlangan ko'rgazmabop transport.", "sport"],
+            [568, "Bandito", "bandito", "Off Road (Baggi)", "Yo'q", "Ekstremal Tog' Baggisi", "Faqat tog' va qumlarda poyga qilish uchun maxsus yasalgan ramali yengil transport.", "suv"],
+            [569, "Freight Flat", "freiflat", "Rail (Poyezd tirkamasi)", "Yo'q", "Poyezdning Ochiq yuk platformasi", "Konteynerlar va og'ir harbiy texnikalarni tashishga mo'ljallangan temir yo'l platformasi.", "commercial"],
+            [570, "Streak Carriage", "streakc", "Rail (Poyezd vagoni)", "Yo'q", "Afrosiyob Yo'lovchi Vagoni (Premium)", "Afrosiyob tezyurar poyezdining barcha qulayliklarga ega premium klass vagoni.", "commercial"],
+            [571, "Kart 2", "kart2", "Unique (Kichik sport)", "Yo'q", "Elektr sport kartingi", "Zamonaviy yopiq ko'ngilochar markazlardagi elektr dvigatelli poyga aravachasi.", "sport"],
+            [572, "Mower", "mower", "Unique (Maysa o'ruvchi)", "Yo'q", "Toshkent City maysa o'rish traktorchasi", "Park va xiyobonlardagi ko'katlarni tekis qilib qirqadigan mitti kommunal transport.", "commercial"],
+            [573, "Dune", "dune", "Off Road (Sport Yuk)", "Yo'q", "KamAZ Master (Dakar Rally chempioni)", "Dakar cho'l poygalarida ko'p karra g'olib bo'lgan daxshatli sport yuk mashinasi.", "sport"],
+            [574, "Sweeper", "sweeper", "Unique (Ko'cha supuradigan)", "Yo'q", "Toshkent ko'chalarini tozalaydigan mitti moshina", "Yo'l chetlarini avtomatik supurib va yuvib ketadigan kichik kommunal moshina.", "commercial"],
+            [575, "Broadway", "broadway", "Lowrider (Klassika)", "Loco Low Co.", "GAZ-12 ZIM (Retro Kabriolet)", "Sovet davrining eng elita va amaldorlari mingan dabdabali ochiq moshinasi.", "sedan"],
+            [576, "Tornado", "tornado", "Lowrider (Klassika)", "Loco Low Co.", "VAZ-2101 Kopeyka (Retro Tuning)", "Mukammal darajada tiklangan va xrom detallarga ega bo'lgan birinchi Jiguli.", "sedan"],
+            [577, "AT-400", "at400", "Airplane (Yo'lovchi)", "Yo'q", "Boeing 787-8 Dreamliner (Uzbekistan Airways)", "Dunyo bo'ylab vatandoshlarimizni tashiydigan 'Orzular layneri' — ulkan yo'lovchi samolyoti.", "air_water"],
+            [578, "DFT-30", "dft30", "Heavy Vehicle (Yuk)", "Yo'q", "Isuzu Bortli og'ir yuk tashuvchi", "Qurilish materiallari va og'ir temir-tersaklarni tashiydigan ishonchli yuk moshinasi.", "commercial"],
+            [579, "Huntley", "huntley", "Off Road (Premium SUV)", "Transfender", "LiXiang L9 (Hashamatli aqlli gibrid)", "Hozirgi kunda O'zbekistonda eng ommabop bo'lgan hashamatli va aqlli oilaviy gibrid krossover.", "suv"],
+            [580, "Stafford", "stafford", "Executive (Lyuks Sedan)", "Transfender", "Mercedes-Benz S-Class (W223)", "Dunyo tan olgan, dabdaba va komfort ramzi bo'lgan eng oliy nemis sedani.", "sport"],
+            [581, "BF-400", "bf400", "Motorcycle (Sport)", "Yo'q", "Yamaha YZF-R6", "Tez tezlanuvchan va poyga treklari uchun mo'ljallangan sport mototsikli.", "moto"],
+            [582, "Newsvan", "newsvan", "Industrial (Media)", "Yo'q", "My5 / Sevimli TV Ko'chma reportaj stansiyasi", "Jonli efirlarni voqea joyidan ko'rsatish uchun barcha texnika bilan jihozlangan maxsus avtobus.", "commercial"],
+            [583, "Tug", "tug", "Industrial (Aeroport)", "Yo'q", "Samolyotlarni tortadigan maxsus kichik traktor", "Aeroportda ulkan Boeing samolyotlarini kerakli joyga surib beradigan daxshatli kuchli transport.", "commercial"],
+            [584, "Petrol Trailer", "petrol", "Trailer (Tirkama)", "Yo'q", "Yoqilg'i tashiydigan katta sisterna", "Benzin, propan va metan yoqilg'ilarini tashiydigan ulkan fura sisternasi.", "commercial"],
+            [585, "Emperor", "emperor", "Saloon (Sedan)", "Transfender", "Toyota Corolla", "Dunyoning eng ishonchli moshinasi, yumshoq va tejamkor shahar sedani.", "sedan"],
+            [586, "Wayfarer", "wayfarer", "Motorcycle (Klassik)", "Yo'q", "BMW R18 Classic / Ural retro mototsikli", "Uzoq safarlarga mo'ljallangan va yonida yukxona aravachasi bor mototsikl.", "moto"],
+            [587, "Euros", "euros", "Sport (Sportkar)", "Transfender", "Nissan 350Z / 370Z", "Haqiqiy drift loyihalari uchun mo'ljallangan yapon sport kupesi.", "sport"],
+            [588, "Hotdog", "hotdog", "Unique (Ko'chma kafe)", "Yo'q", "Hot-Dog va Fast-food sotadigan ko'chma Damas", "Shahar bog'larida odamlarga tezkor yeguliklar va muzqaymoq ulashadigan ko'chma kafe.", "commercial"],
+            [589, "Club", "club", "Sport (Xetchbek)", "Transfender", "Volkswagen Golf GTI", "Kichik bo'lsa ham daxshatli tez va manevrchan afsonaviy nemis xetchbeki.", "sport"],
+            [590, "Freight Box", "freibox", "Rail (Yuk vagoni)", "Yo'q", "Poyezdning Yopiq yuk vagoni", "Turli quruq yuklar, kiyim-kechak va texnikalarni tashiydigan temir yo'l vagoni.", "commercial"],
+            [591, "Trailer 3", "artict3", "Trailer (Tirkama)", "Yo'q", "Fura uchun muzlatgichli tirkama (Ref)", "Go'sht va tez buziladigan oziq-ovqatlarni tashiydigan sovutgichli fura tirkamasi.", "commercial"],
+            [592, "Andromada", "androm", "Airplane (Katta Yuk)", "Yo'q", "An-124 Ruslan / Il-76 Katta Yuk samolyoti", "Dunyolararo eng yirik og'ir harbiy va fuqarolik yuklarini tashuvchi ulkan samolyot.", "air_water"],
+            [593, "Dodo", "dodo", "Airplane (Sayohat)", "Yo'q", "Yengil bir motorli sayyohlik samolyoti", "Shaharlararo tezkor vizual kuzatuv va shaxsiy parvozlar uchun qulay samolyot.", "air_water"],
+            [594, "RC Cam", "rccam", "Remote Control (Kamera)", "Yo'q", "Kamera o'rnatilgan o'yinchoq moshina", "Maxfiy suratga olish va masofadan boshqarish o'yinchog'i.", "sedan"],
+            [595, "Launch", "launch", "Watercraft (Kater)", "Yo'q", "DXX Chegara tezyurar kateri (Yengil)", "Suv omborlarida tezkor patrul xizmatini olib boradigan yengil motorli kater.", "air_water"],
+            [596, "Police LS", "copcarru", "Emergency (Patrul)", "Yo'q", "Chevrolet Tracker 2 (YHXB Yo'l Patruli)", "Yo'l harakati xavfsizligini ta'minlaydigan zamonaviy shahar patrul moshinasi.", "gov"],
+            [597, "Police SF", "copcarsf", "Emergency (Patrul)", "Yo'q", "Kia K5 (IIV PPX Tezkor Guruh)", "Jamoat tartibini saqlashga xizmat qiladigan tezkor patrul xizmati sedani.", "gov"],
+            [598, "Police LV", "copcarvg", "Emergency (Patrul)", "Yo'q", "Chevrolet Malibu 2 (YHXB Maxsus kuzatuv)", "Tezyurar yo'llarda va magistrallarda tezlikni o'lchaydigan maxsus patrul moshinasi.", "gov"],
+            [599, "Police Ranger", "copcarla", "Emergency (Patrul Jip)", "Yo'q", "BYD Tang (IIV YHXB Yo'ltanlamasi)", "Tog'li dovonlar va og'ir ob-havo sharoitlarida navbatchilik qiluvchi tezyurar patrul jipi.", "gov"],
+            [600, "Picador", "picador", "Pick-up (Pikap)", "Transfender", "Izh-2717 (Pirojkovoz) / Chevrolet Labo", "Mahalla bo'ylab non va issiq mahsulotlar tarqatadigan o'zbekning qadrdon pikapi.", "commercial"],
+            [601, "SWAT Van", "swat", "Emergency (Zirhli)", "Yo'q", "IIV Milliy Gvardiya BTR Zirhli texnikasi", "O'ta xavfli tartibsizliklarni bostirish va himoya uchun suv purkagichli zirhli mashina.", "gov"],
+            [602, "Alpha", "alpha", "Sport (Sportkar)", "Transfender", "Mercedes-Benz CLS (Banan)", "Ko'chalarda barcha hayrat bilan qaraydigan o'ta agressiv dizaynli afsonaviy nemis kupesi.", "sport"],
+            [603, "Phoenix", "phoenix", "Sport (Sportkar)", "Transfender", "Chevrolet Camaro ZL1", "O'zbekistonda yosh boylar va blogerlar orasida juda ommalashgan daxshatli masklkar.", "sport"],
+            [604, "Glendale Shit", "glenshit", "Saloon (Eski/Zang)", "Yo'q", "Zanglagan va tashlandiq GAZ-24 Volga", "Uzoq yillar qarovsiz qolib ketgan, zanglagan eski Volga moshinasi.", "sedan"],
+            [605, "Sadler Shit", "sadlshit", "Pick-up (Eski/Zang)", "Yo'q", "Eski va urilgan, zanglagan Chevrolet Labo", "Dalada va bozorlarda yillar davomida ezib haydalgan, eskirgan yuk Labosi.", "commercial"],
+            [606, "Luggage B", "baggboxa", "Trailer (Tirkama)", "Yo'q", "Aeroport yuk qutisi tirkamasi 2", "Aeroport bagaj tashuvchi traktorga ulanadigan yopiq tirkama.", "commercial"],
+            [607, "Luggage A", "baggboxb", "Trailer (Tirkama)", "Yo'q", "Aeroport yuk qutisi tirkamasi 1", "Aeroport bagaj tashuvchi traktorga ulanadigan ochiq aravacha.", "commercial"],
+            [608, "Stair Trailer", "tugstairs", "Trailer (TUG)", "Yo'q", "Samolyot yo'lovchi Trapi (Zina-tirkama)", "Yo'lovchilarni samolyotga chiqishini ta'minlovchi harakatlanuvchi trap-tirkama.", "commercial"],
+            [509, "Boxville", "boxburg", "Industrial (Tijorat)", "Yo'q", "UzPost (O'zbekiston pochtasi furgoni)", "Xalqqa xat va posilkalarni yetkazuvchi sarg'ish rangli pochta furgoni.", "commercial"],
+            [610, "Farm Trailer", "farmtr1", "Trailer (Traktor)", "Yo'q", "Traktor tirkamasi (Telejka)", "Dala ishlarida paxta, g'alla va o'g'it tashish uchun traktorga ulanadigan telejka.", "commercial"],
+            [611, "Trailer 4", "utiltr1", "Trailer (Samosval)", "Yo'q", "Katta yuk samosval tirkamasi", "Furalarga ulanadigan va orqaga avtomatik ag'dariladigan og'ir qurilish tirkamasi.", "commercial"]
+        ];
+
+        // Formatlash
+        const vehicles = rawData.map(item => ({
+            id: item[0],
+            gtaName: item[1],
+            modelName: item[2],
+            category: item[3],
+            tuning: item[4],
+            uzbName: item[5],
+            uzbDesc: item[6],
+            categoryId: item[7]
+        }));
+
+        // State
+        let currentSearch = '';
+        let currentCategory = 'all';
+
+        // DOM Elementlari
+        const searchInput = document.getElementById('searchInput');
+        const categoryContainer = document.getElementById('categoryContainer');
+        const vehiclesGrid = document.getElementById('vehiclesGrid');
+        const vehicleModal = document.getElementById('vehicleModal');
+
+        // Kategoriyalarni Chizish
+        function renderCategories() {
+            categoryContainer.innerHTML = CATEGORIES.map(cat => `
+                <button
+                    onclick="setCategory('${cat.id}')"
+                    class="px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-300 ${
+                        currentCategory === cat.id 
+                            ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/25 border border-indigo-500' 
+                            : 'bg-slate-900/40 text-slate-400 hover:text-white hover:bg-slate-800/40 border border-transparent'
+                    }"
+                >
+                    ${cat.name}
+                </button>
+            `).join('');
+        }
+
+        // Kategoriya o'zgartirish
+        window.setCategory = function(id) {
+            currentCategory = id;
+            renderCategories();
+            renderVehicles();
+        }
+
+        // Qidiruv
+        searchInput.addEventListener('input', (e) => {
+            currentSearch = e.target.value.toLowerCase();
+            renderVehicles();
+        });
+
+        // Moshinalarni Filtrdan O'tkazish
+        function getFilteredVehicles() {
+            return vehicles.filter(v => {
+                const matchesSearch = 
+                    v.uzbName.toLowerCase().includes(currentSearch) ||
+                    v.gtaName.toLowerCase().includes(currentSearch) ||
+                    v.modelName.toLowerCase().includes(currentSearch) ||
+                    v.id.toString().includes(currentSearch);
+                const matchesCat = currentCategory === 'all' || v.categoryId === currentCategory;
+                return matchesSearch && matchesCat;
+            });
+        }
+
+        // Moshinalar Ro'yxatini Chizish
+        function renderVehicles() {
+            const filtered = getFilteredVehicles();
+            
+            vehiclesGrid.innerHTML = filtered.map(v => `
+                <div 
+                    onclick="openModal(${v.id})"
+                    class="group glass-card rounded-2xl p-5 hover:border-indigo-500/40 cursor-pointer transition-all duration-300 flex flex-col justify-between hover:shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/5 animate-slide-in"
+                >
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-1.5 px-2.5 py-1 bg-slate-950/60 rounded-lg border border-slate-800 text-slate-300">
+                                <i data-lucide="hash" class="text-indigo-400 w-3 h-3"></i>
+                                <span class="text-xs font-bold">${v.id}</span>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-400 bg-indigo-500/5 px-2 py-1 rounded border border-indigo-500/10">
+                                ${v.category.split(' ')[0]}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-white group-hover:text-indigo-300 transition-colors">
+                            ${v.uzbName}
+                        </h3>
+                        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed line-clamp-2">
+                            ${v.uzbDesc}
+                        </p>
+                    </div>
+
+                    <div class="mt-5 pt-4 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-500">
+                        <div>
+                            <span class="font-semibold text-slate-400">${v.gtaName}</span>
+                            <span class="mx-1.5">•</span>
+                            <span>${v.modelName}.dff</span>
+                        </div>
+                        <div class="text-[10px] text-indigo-400 font-bold group-hover:underline flex items-center gap-1">
+                            Batafsil <i data-lucide="arrow-up-right" class="w-2.5 h-2.5"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Ikonkalarni yangilash
+            lucide.createIcons();
+        }
+
+        // Modalni Ochish
+        window.openModal = function(id) {
+            const v = vehicles.find(item => item.id === id);
+            if (!v) return;
+
+            // DOM Elementlarini to'ldirish
+            document.getElementById('modalId').textContent = `ID: ${v.id}`;
+            document.getElementById('modalCategory').textContent = v.category;
+            document.getElementById('modalUzbName').textContent = v.uzbName;
+            document.getElementById('modalUzbDesc').textContent = v.uzbDesc;
+            
+            document.getElementById('modalDetailId').textContent = v.id;
+            document.getElementById('modalDetailGtaName').textContent = v.gtaName;
+            document.getElementById('modalDetailCategory').textContent = v.category;
+            document.getElementById('modalDetailTuning').textContent = v.tuning;
+            
+            document.getElementById('modalDetailDff').textContent = `${v.modelName}.dff`;
+            document.getElementById('modalDetailTxd').textContent = `${v.modelName}.txd`;
+            
+            document.getElementById('modalGuideDff').textContent = `${v.modelName}.dff`;
+            document.getElementById('modalGuideTxd').textContent = `${v.modelName}.txd`;
+
+            // Ko'rsatish
+            vehicleModal.classList.remove('hidden');
+        }
+
+        // Modalni Yopish
+        window.closeModal = function() {
+            vehicleModal.classList.add('hidden');
+        }
+
+        // Modalni tashqariga bosganda yopish
+        vehicleModal.addEventListener('click', (e) => {
+            if (e.target === vehicleModal) {
+                closeModal();
+            }
+        });
+
+        // Boshlang'ich Holatni Ishga Tushirish
+        renderCategories();
+        renderVehicles();
+
+    </script>
+</body>
+</html>
+
+```
